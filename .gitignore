@@ -30,8 +30,10 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# env files — the app needs none, but a stray .env must never be committed
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -39,3 +41,14 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+.selfcheck-build/
+
+# Captured data — NEVER commit this to a public repo.
+# These are photographs of residents' vehicles: personal data under Ley 1581.
+# The app writes them to the device's document directory, so they only land here
+# if a folder gets copied off the phone for testing.
+alpr_capture/
+**/own_photos/
+captures.jsonl
+*.jsonl
